@@ -18,15 +18,20 @@ const raw=readFileSync(input,'utf8').replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 let doc;
 if(extname(input).toLowerCase()==='.json')doc=JSON.parse(raw);
 else if(extname(input).toLowerCase()==='.txt'){
- doc={title:basename(input,extname(input)),sections:[{title:'본문',plain:raw}]};
+ doc={title:basename(input,extname(input)),sections:[{plain:raw}]};
 }else if(extname(input).toLowerCase()==='.md'){
  const fm={};const source=raw.replace(/^---\n([\s\S]*?)\n---\n/,(_,s)=>{for(const line of s.split('\n')){const i=line.indexOf(':');if(i>0)fm[line.slice(0,i)]=line.slice(i+1).trim();}return '';});
  const pieces=source.split(/^## /m),lead=pieces.shift();
  const sections=pieces.map(s=>{const i=s.indexOf('\n');return {title:(i<0?s:s.slice(0,i)).trim(),markdown:i<0?'':s.slice(i+1)};});
- if(lead.trim())sections.unshift({title:sections.length?'들어가며':'본문',markdown:lead});
- doc={title:fm.title||basename(input,'.md'),subtitle:fm.subtitle,sections};
+ if(lead.trim())sections.unshift({defaultTitle:sections.length?'intro':'body',markdown:lead});
+ doc={title:fm.title||basename(input,'.md'),subtitle:fm.subtitle,lang:fm.lang,sections};
 }else throw Error('Convert extracted source content to document.json, .md, or .txt first.');
 if(typeof doc.title!=='string'||!doc.title.trim()||!Array.isArray(doc.sections)||!doc.sections.length)throw Error('A title and non-empty sections array are required.');
+const readerText=[doc.title,doc.subtitle,...doc.sections.flatMap(s=>[s.title,s.markdown,s.plain]),...(doc.images||[]).map(i=>i.title)].filter(Boolean).join('\n');
+const lang=doc.lang||(/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(readerText)?'ko':'en');
+if(!['ko','en'].includes(lang))throw Error('lang must be ko or en.');
+const ui=lang==='en'?{toclabel:'Contents',darklabel:'Dark mode',closelabel:'Close ×',zoomlabel:'Enlarge image',expand:'Enlarge',photo:'Photo',photos:'Photos',body:'Text',intro:'Introduction'}:{toclabel:'목차',darklabel:'다크 모드',closelabel:'닫기 ×',zoomlabel:'사진 확대',expand:'확대',photo:'사진',photos:'사진',body:'본문',intro:'들어가며'};
+for(const section of doc.sections)section.title||=ui[section.defaultTitle||'body'];
 doc.images??=[];
 const ids=new Set();
 for(const item of doc.images){
@@ -47,7 +52,7 @@ for(const section of doc.sections){
 }
 for(const k of ['imageMaxEdge','imageQuality'])if(doc[k]!==undefined&&(!Number.isFinite(doc[k])||doc[k]<=0))throw Error(`Invalid ${k}`);
 if(doc.imageQuality>100)throw Error('imageQuality must be at most 100.');
-const prepared=JSON.parse(execFileSync(process.env.PYTHON||'python',[resolve(root,'scripts/prepare_assets.py')],{input:JSON.stringify({...doc,base:dirname(input),text:JSON.stringify(doc)}),encoding:'utf8',maxBuffer:128*1024*1024,windowsHide:true}));
+const prepared=JSON.parse(execFileSync(process.env.PYTHON||'python',[resolve(root,'scripts/prepare_assets.py')],{input:JSON.stringify({...doc,base:dirname(input),text:readerText+'\n'+Object.values(ui).join(' ')}),encoding:'utf8',maxBuffer:128*1024*1024,windowsHide:true}));
 const images=new Map(prepared.images.map(i=>[i.id,i])),used=new Set();
 const renderer=new Renderer();
 renderer.html=token=>escape(token.text);
@@ -63,7 +68,7 @@ function figure(id){
  if(used.has(id))throw Error(`Image used twice: ${id}`);
  used.add(id);
  const caption=escape(i.title||'');
- return `<figure class="slide" id="image-${id}"><button class="image-open" type="button" aria-label="${caption||'사진'} 확대"><img src="${i.src}" width="${i.width}" height="${i.height}" alt="${caption}" loading="eager" decoding="async"></button>${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`;
+ return `<figure class="slide" id="image-${id}"><button class="image-open" type="button" aria-label="${caption||ui.photo} ${ui.expand}"><img src="${i.src}" width="${i.width}" height="${i.height}" alt="${caption}" loading="eager" decoding="async"></button>${caption?`<figcaption>${caption}</figcaption>`:''}</figure>`;
 }
 function layout(section){
  if(section.plain!==undefined)return `<div class="text">${section.plain.split(/\n\s*\n/).filter(s=>s.trim()).map(s=>`<p>${escape(s).replaceAll('\n','<br>')}</p>`).join('')}</div>`;
@@ -81,15 +86,15 @@ function layout(section){
 let body='',toc='';
 function section(title,content){
  const num=String((body.match(/class="chapter"/g)||[]).length+1).padStart(2,'0'),id=`chapter-${num}`;
- body+=`<section class="chapter"><h2 id="${id}"><span>${num}</span>${escape(title||'본문')}</h2>${content}</section>`;
- toc+=`<a href="#${id}"><span>${num}</span>${escape(title||'본문')}</a>`;
+ body+=`<section class="chapter"><h2 id="${id}"><span>${num}</span>${escape(title||ui.body)}</h2>${content}</section>`;
+ toc+=`<a href="#${id}"><span>${num}</span>${escape(title||ui.body)}</a>`;
 }
 for(const s of doc.sections){
  const content=layout(s);
  if(content.includes('<figure ')||content.replace(/<[^>]*>/g,'').trim())section(s.title,content);
 }
 const remaining=prepared.images.filter(i=>!used.has(i.id));
-if(remaining.length)section('사진',layout({markdown:remaining.map(i=>`{{image:${i.id}}}`).join('\n\n')}));
+if(remaining.length)section(ui.photos,layout({markdown:remaining.map(i=>`{{image:${i.id}}}`).join('\n\n')}));
 if(!body)throw Error('No reader content: provide text or pictures.');
 const tex=readFileSync(resolve(root,'assets/hyph-en-us.tex'),'utf8').replace(/%[^\n]*/g,'');
 const patternsBlock=tex.match(/\\patterns\{([^}]*)\}/)?.[1];
@@ -106,12 +111,12 @@ const bundle=(await build({entryPoints:[resolve(root,'assets/reader-layout.js')]
 }}]})).outputFiles[0].text;
 let template=readFileSync(templatePath,'utf8');
 // Replace slots in one pass so literal {{title}} in user content is preserved.
-const slots={fontfaces:prepared.fontStyles,typesetter:bundle,title:escape(doc.title),subtitle:escape(doc.subtitle||''),toc,body,hasimages:String(used.size>0)};
-let html=template.replace(/\{\{(fontfaces|typesetter|title|subtitle|toc|body|hasimages)\}\}/g,(_,k)=>slots[k]);
+const slots={...ui,fontfaces:prepared.fontStyles,typesetter:bundle,title:escape(doc.title),subtitle:escape(doc.subtitle||''),toc,body,hasimages:String(used.size>0),lang};
+let html=template.replace(/\{\{([A-Za-z]+)\}\}/g,(slot,k)=>Object.hasOwn(slots,k)?slots[k]:slot);
 if(!doc.subtitle)html=html.replace('class="cover"','class="cover no-subtitle"');
 const licenses=['<!-- Bundled fonts and runtime licenses (build tools are not shipped):'];
 if(existsSync(resolve(root,'LICENSE')))licenses.push(readFileSync(resolve(root,'LICENSE'),'utf8'));
-licenses.push(readFileSync(resolve(root,'assets/fonts/OFL.txt'),'utf8'));
+licenses.push(prepared.fontLicense);
 for(const file of ['hyphenation.txt','tex-linebreak.txt'])licenses.push(readFileSync(resolve(root,'assets/licenses',file),'utf8'));
 for(const name of ['linebreak','hypher','unicode-trie','fflate']){
  for(const file of ['LICENSE','LICENSE.txt','LICENSE.md','LICENCE','LICENSE-MIT.txt','LICENSE-MIT','BSD.txt']){
@@ -121,6 +126,6 @@ for(const name of ['linebreak','hypher','unicode-trie','fflate']){
 }
 html+='\n'+licenses.join('\n').replaceAll('--','—')+'\n-->';
 mkdirSync(dirname(output),{recursive:true});writeFileSync(output,html);
-const report={title:doc.title,output,bytes:Buffer.byteLength(html),images:used.size,imageSourceBytes:prepared.images.reduce((s,i)=>s+i.sourceBytes,0),imageEncodedBytes:prepared.images.reduce((s,i)=>s+i.encodedBytes,0)};
+const report={title:doc.title,lang,fonts:prepared.fontInfo,output,bytes:Buffer.byteLength(html),images:used.size,imageSourceBytes:prepared.images.reduce((s,i)=>s+i.sourceBytes,0),imageEncodedBytes:prepared.images.reduce((s,i)=>s+i.encodedBytes,0)};
 writeFileSync(output+'.build.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));

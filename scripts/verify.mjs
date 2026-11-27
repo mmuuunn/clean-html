@@ -38,6 +38,9 @@ try{
      await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('.slide img')].map(i=>i.decode()));});
      const state=await page.evaluate(()=>({
       title:document.querySelector('h1').textContent,
+      language:document.documentElement.lang,
+      contentsLabel:document.querySelector('.mobile-menu').textContent,
+      closeLabel:document.querySelector('#zoom button').textContent,
       imageCount:document.querySelectorAll('.slide img').length,
       images:[...document.querySelectorAll('.slide img')].map(i=>({loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height,loading:i.loading})),
       paragraphs:document.querySelectorAll('.text p').length,
@@ -52,6 +55,11 @@ try{
       toggle:{width:document.querySelector('.theme-toggle').offsetWidth,height:document.querySelector('.theme-toggle').offsetHeight,text:document.querySelector('.theme-toggle').textContent}
      }));
      assert.equal(state.imageCount,expected);
+     if(build?.lang){
+      assert.equal(state.language,build.lang);
+      assert.equal(state.contentsLabel,build.lang==='en'?'Contents':'목차');
+      assert.equal(state.closeLabel,build.lang==='en'?'Close ×':'닫기 ×');
+     }
      assert(state.images.every(i=>i.loaded&&i.width>0&&i.height>0&&i.loading==='eager'));
      assert.equal(state.overflow,false,'Horizontal overflow');
      assert.deepEqual(state.externalResources,[]);
@@ -79,7 +87,7 @@ try{
       }
       state.interactions=true;
      }
-     await page.evaluate(()=>scrollTo(0,0));
+     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
      await page.screenshot({path:resolve(records,`${engine}-${label}.png`)});
      if(expected){await page.locator('.slide').last().scrollIntoViewIfNeeded();await page.screenshot({path:resolve(records,`${engine}-${label}-image.png`)});}
      report.cases.push({engine,label,transport:engine==='chromium'?'offline-file':'localhost-http (Windows WebKit file navigation limitation)',javaScriptEnabled,...state,requests,errors});

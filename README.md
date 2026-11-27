@@ -23,7 +23,23 @@ An MIT-licensed, open-source Codex skill for turning notes, documents, and photo
 
 ## 결과 예시
 
-![텍스트 문서 예시](examples/preview.png)
+<details>
+<summary>한국어 · 문턱에서 시작되는 건축</summary>
+
+![한국어 문서 예시](examples/preview-ko.png)
+
+[예시 원고](examples/document.json)
+
+</details>
+
+<details>
+<summary>English · A Place to Pause</summary>
+
+![English document example](examples/preview-en.png)
+
+[Example source](examples/document.en.json)
+
+</details>
 
 채팅의 글, 메모, TXT, Markdown, 녹취, 문서, 사진 등이 입력이 될 수 있습니다. 에이전트가 자료를 읽고 원고를 구성하며, 빌더 자체가 모든 문서 형식을 추출하거나 사진을 해석하는 것은 아닙니다. PDF·문서·URL·녹취를 읽는 데에는 해당 환경의 도구가 필요합니다.
 
@@ -67,6 +83,31 @@ node scripts/build.mjs /path/to/source.md /path/to/result.html
 ```
 
 사진을 포함하는 제작용 JSON과 Markdown 형식은 [입력 형식 안내](references/input-format.md)를 참고하세요. 파일을 읽고 정리하는 에이전트 작업은 [SKILL.md](SKILL.md)에 정의되어 있습니다. 표준 템플릿을 바꾸려면 복사본을 만들고 `--template /path/to/template.html`을 지정합니다.
+
+## 언어와 글꼴 바꾸기
+
+한국어와 영어에 같은 스타일을 적용합니다. 기본 나눔명조는 한글·영문을 모두 포함하며, 한국어·영어 UI는 원고에서 자동 선택됩니다. 혼합 문서에서는 JSON의 `"lang": "ko"` 또는 `"lang": "en"`으로 목차·버튼의 언어를 고를 수 있습니다.
+
+다른 글꼴은 JSON에 아래 설정을 추가하면 됩니다. 생성기 코드를 고치거나 받는 사람이 글꼴을 설치할 필요가 없습니다.
+
+```json
+"fonts": {
+  "regular": "fonts/MyFont-Regular.ttf",
+  "bold": "fonts/MyFont-Bold.ttf",
+  "license": "fonts/OFL.txt"
+}
+```
+
+파일 경로는 원고 JSON 기준입니다. HTML 내장·서브셋을 허용하는 글꼴과 허가문을 사용하세요. 가변 글꼴은 보통·굵게에 같은 파일을 지정하면 400/700 굵기로 추출합니다. 실제 글꼴 이름과 문자 누락 여부는 `.build.json`에 기록합니다. 영문 전용 글꼴은 한글이 포함되지 않을 수 있습니다. 자세한 내용은 [글꼴 교체 안내](references/input-format.md#글꼴-교체)에 있습니다.
+
+<details>
+<summary>글꼴 교체 예시 · Source Serif 4로 바꾼 영문</summary>
+
+![Custom font example with Source Serif 4](examples/preview-font.png)
+
+같은 영문 원고에 글꼴만 바꾼 결과입니다. Source Serif 4는 이 저장소에 포함되지 않으며 [Google Fonts의 OFL 배포본](https://github.com/google/fonts/tree/main/ofl/sourceserif4)으로 확인했습니다.
+
+</details>
 
 ## 검증과 공유
 

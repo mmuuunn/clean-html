@@ -25,7 +25,23 @@ The agent reads and organizes the source material; the builder does not independ
 
 ## Preview
 
-![Example reader document](examples/preview.png)
+<details>
+<summary>English · A Place to Pause</summary>
+
+![English reader document](examples/preview-en.png)
+
+[Example source](examples/document.en.json)
+
+</details>
+
+<details>
+<summary>Korean · The space before a doorway</summary>
+
+![Korean reader document](examples/preview-ko.png)
+
+[Example source](examples/document.json)
+
+</details>
 
 ## Install
 
@@ -58,6 +74,31 @@ node scripts/build.mjs /path/to/source.md /path/to/result.html
 ```
 
 See [the input schema](references/input-format.md) for image placement and options, and [SKILL.md](SKILL.md) for the agent workflow (both in Korean). To customize the template, copy it and pass `--template /path/to/template.html`.
+
+## Language and fonts
+
+The same document style works with Korean and English. The default Nanum Myeongjo font contains both scripts. The builder selects Korean or English UI labels from the source text; set `"lang": "ko"` or `"lang": "en"` in JSON to override it. Markdown also accepts `lang: en` in its front matter.
+
+To change fonts, add this object to your input JSON. Paths are relative to that JSON file:
+
+```json
+"fonts": {
+  "regular": "fonts/MyFont-Regular.ttf",
+  "bold": "fonts/MyFont-Bold.ttf",
+  "license": "fonts/OFL.txt"
+}
+```
+
+Supply both font files and a UTF-8 license notice that permits embedding and subsetting. Variable fonts can use the same file for both weights; the builder creates 400/700 instances and keeps other axes at their defaults. Fonts are subsetted and embedded in the HTML, so readers do not need to install them. The `.build.json` report names the actual fonts and lists missing characters. A Latin-only font does not automatically support Korean.
+
+<details>
+<summary>Custom font · The same English text in Source Serif 4</summary>
+
+![Custom font example with Source Serif 4](examples/preview-font.png)
+
+This uses the [OFL-licensed Google Fonts release](https://github.com/google/fonts/tree/main/ofl/sourceserif4) for verification. Source Serif 4 is not bundled in this repository.
+
+</details>
 
 ## Verify and share
 
