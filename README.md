@@ -1,10 +1,12 @@
+<p align="center">
+  <img src="assets/clean-html-drawing.png" alt="작은 편집자가 흩어진 메모와 사진을 가지런한 문서 한 장으로 정리하는 드로잉" width="780">
+</p>
+
 # Clean HTML
 
 **글·메모·문서·사진을 단정한 독자용 HTML 한 파일로 만드는 Codex 스킬입니다.**
 
 A Codex skill and portable HTML builder for restrained, readable documents. Supports text-only, photo-only, and mixed material. The final HTML embeds images, fonts, CSS, and JavaScript, so readers only need one file.
-
-![텍스트 문서 예시](examples/preview.png)
 
 ## 무엇을 만드나요?
 
@@ -13,6 +15,10 @@ A Codex skill and portable HTML builder for restrained, readable documents. Supp
 - 이어지는 도입 문단은 같은 폭을 공유하고 마지막 줄은 자연스럽게 정렬
 - 사진 확대와 반응형 배치, 원본을 보존하는 WebP 압축
 - 사진·글꼴까지 내장한 오프라인 단일 HTML
+
+## 결과 예시
+
+![텍스트 문서 예시](examples/preview.png)
 
 채팅의 글, 메모, TXT, Markdown, 녹취, 문서, 사진 등이 입력이 될 수 있습니다. 에이전트가 자료를 읽고 원고를 구성하며, 빌더 자체가 모든 문서 형식을 추출하거나 사진을 해석하는 것은 아닙니다. PDF·문서·URL·녹취를 읽는 데에는 해당 환경의 도구가 필요합니다.
 
