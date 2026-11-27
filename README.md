@@ -1,8 +1,13 @@
 <p align="center">
-  <img src="assets/clean-html-drawing.png" alt="작은 편집자가 흩어진 메모와 사진을 가지런한 문서 한 장으로 정리하는 드로잉" width="780">
+  <img src="assets/clean-html-drawing-v2.png" alt="작은 편집자가 문서의 과한 반짝이와 반복무늬를 솔로 털어내는 구불구불한 손그림" width="780">
 </p>
 
+<p align="center"><em>Brush away the AI slop. Keep the ideas.</em><br>
+A little editor sweeps away repetitive filler and decorative noise, leaving the words, images, and room to read.</p>
+
 # Clean HTML
+
+[한국어](README.md) · [English](README.en.md)
 
 **글·메모·문서·사진을 단정한 독자용 HTML 한 파일로 만드는 Codex 스킬입니다.**
 
