@@ -9,7 +9,7 @@ A little binder-clip editor sweeps away repetitive filler and decorative noise, 
 
 [한국어](README.md) · [English](README.en.md)
 
-A Codex skill and standalone builder that turns notes, documents, and photos into a restrained, readable HTML file. No photos? Use a comfortable text column. Photos included? Place them beside the relevant text, then stack them on mobile.
+An MIT-licensed, open-source Codex skill and standalone builder that turns notes, documents, and photos into clean, self-contained HTML. It supports text-only, photo-only, and mixed material, with fonts, images, styles, and scripts embedded in a single file. Text-only documents use a comfortable reading column; mixed documents place photos beside the relevant text and stack them on mobile.
 
 The binder clip holds the ideas together while a small brush removes the excess. The output uses Korean serif typography, generous margins, thin rules, a numbered table of contents, and a simple light/dark switch.
 

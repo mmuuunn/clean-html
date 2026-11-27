@@ -11,7 +11,7 @@ A little binder-clip editor sweeps away repetitive filler and decorative noise, 
 
 **글·메모·문서·사진을 단정한 독자용 HTML 한 파일로 만드는 Codex 스킬입니다.**
 
-A Codex skill and portable HTML builder for restrained, readable documents. Supports text-only, photo-only, and mixed material. The final HTML embeds images, fonts, CSS, and JavaScript, so readers only need one file.
+An MIT-licensed, open-source Codex skill for turning notes, documents, and photos into clean, self-contained HTML. It supports text-only, photo-only, and mixed material, with fonts, images, styles, and scripts embedded in a single file.
 
 ## 무엇을 만드나요?
 
