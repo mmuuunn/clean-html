@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/clean-html-drawing-v2.png" alt="A little editor brushing repetitive flourishes off a document, drawn with wobbly black pen lines" width="780">
+  <img src="assets/clean-html-drawing-v3.png" alt="A friendly binder-clip editor brushing repetitive flourishes off a document, drawn with lightly imperfect black pen lines" width="780">
 </p>
 
 <p align="center"><em>Brush away the AI slop. Keep the ideas.</em><br>
-A little editor sweeps away repetitive filler and decorative noise, leaving the words, images, and room to read.</p>
+A little binder-clip editor sweeps away repetitive filler and decorative noise, keeping the ideas and images that matter.</p>
 
 # Clean HTML
 
@@ -11,7 +11,7 @@ A little editor sweeps away repetitive filler and decorative noise, leaving the 
 
 A Codex skill and standalone builder that turns notes, documents, and photos into a restrained, readable HTML file. No photos? Use a comfortable text column. Photos included? Place them beside the relevant text, then stack them on mobile.
 
-The illustration is a small editorial joke: brush off the excess, preserve the substance. The output uses Korean serif typography, generous margins, thin rules, a numbered table of contents, and a simple light/dark switch.
+The binder clip holds the ideas together while a small brush removes the excess. The output uses Korean serif typography, generous margins, thin rules, a numbered table of contents, and a simple light/dark switch.
 
 ## What it does
 

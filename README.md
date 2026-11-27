@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/clean-html-drawing-v2.png" alt="작은 편집자가 문서의 과한 반짝이와 반복무늬를 솔로 털어내는 구불구불한 손그림" width="780">
+  <img src="assets/clean-html-drawing-v3.png" alt="종이집게 편집자가 작은 솔로 문서의 반복무늬와 과한 장식을 털어내는 손그림" width="780">
 </p>
 
 <p align="center"><em>Brush away the AI slop. Keep the ideas.</em><br>
-A little editor sweeps away repetitive filler and decorative noise, leaving the words, images, and room to read.</p>
+A little binder-clip editor sweeps away repetitive filler and decorative noise, keeping the ideas and images that matter.</p>
 
 # Clean HTML
 
