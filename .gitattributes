@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.ttf -text
+# Preserve upstream notices and TeX source formatting.
+assets/fonts/OFL.txt -whitespace
+assets/hyph-en-us.tex -whitespace

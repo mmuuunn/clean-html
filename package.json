@@ -1,0 +1,17 @@
+{
+  "name": "clean-html-skill",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mmuuunn/clean-html.git"
+  },
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "hypher": "0.2.5",
+    "linebreak": "2.0.0",
+    "marked": "15.0.12",
+    "tex-linebreak": "0.9.0"
+  }
+}

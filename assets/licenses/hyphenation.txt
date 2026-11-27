@@ -1,0 +1,5 @@
+American English hyphenation patterns
+Source: https://github.com/hyphenation/tex-hyphen/blob/master/hyph-utf8/tex/generic/hyph-utf8/patterns/tex/hyph-en-us.tex
+Copyright (C) 1990, 2004, 2005 Gerard D.C. Kuiken
+Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.
+The bundled hyph-en-us.tex is converted to Hypher's pattern representation at build time. Hyphenation is performed by Hypher, not a custom algorithm.

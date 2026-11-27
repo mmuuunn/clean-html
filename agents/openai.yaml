@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clean HTML · 단정한 독자 문서"
+  short_description: "글·메모·문서·사진을 명조체와 여백이 단정한 공유용 HTML 한 파일로 만듭니다."
+  default_prompt: "$clean-html로 이 자료를 단정한 독자용 HTML 한 파일로 만들어줘. 사진이 있으면 함께 넣고, 없으면 본문만 구성해줘."
